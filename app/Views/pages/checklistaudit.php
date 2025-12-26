@@ -3,16 +3,6 @@
 
 <div class="main-content">
 
-  <?php if (session()->getFlashdata('errors')): ?>
-    <div class="alert alert-danger mt-1 position-relative">
-      <ul>
-        <?php foreach (session()->getFlashdata('errors') as $error): ?>
-          <li><?= esc($error) ?></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-  <?php endif; ?>
-
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 class="mb-0">Standar Audit</h3>
     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalTes">
@@ -293,46 +283,47 @@
     </div>
   </div>
 
-  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+  <?php
+  $pesan  = session()->getFlashdata('pesan');
+  $errors = session()->getFlashdata('errors');
+  $isError = !empty($errors);
+  ?>
 
-    <?php if (session()->getFlashdata('success')): ?>
-      <div class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
-        <div class="d-flex">
-          <div class="toast-body">
-            <i class="bi bi-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
-          </div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-        </div>
-      </div>
-    <?php endif; ?>
-
-    <?php if (session()->getFlashdata('pesan') || session()->getFlashdata('errors')): ?>
-      <div class="toast align-items-center text-white bg-danger border-0"
+  <?php if ($pesan || $errors): ?>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+      <div class="toast align-items-center text-white border-0
+                <?= $isError ? 'bg-danger' : 'bg-success' ?>"
         role="alert"
         aria-live="assertive"
         aria-atomic="true"
         data-bs-delay="3000">
+
         <div class="d-flex">
           <div class="toast-body">
-            <i class="bi bi-exclamation-triangle me-2"></i>
-            <?php if (session()->getFlashdata('pesan')): ?>
-              <?= session()->getFlashdata('pesan') ?>
+            <?php if ($isError): ?>
+              <i class="bi bi-exclamation-triangle me-2"></i>
+            <?php else: ?>
+              <i class="bi bi-check-circle me-2"></i>
             <?php endif; ?>
 
-            <?php if (session()->getFlashdata('errors')): ?>
-              <ul class="mb-0 mt-1 small">
-                <?php foreach (session()->getFlashdata('errors') as $error): ?>
-                  <li><?= esc($error) ?></li>
+            <?php if ($pesan): ?>
+              <?= esc($pesan) ?>
+            <?php endif; ?>
+
+            <?php if ($errors): ?>
+                <?php foreach ($errors as $error): ?>
+                  <p><?= esc($error) ?></p>
                 <?php endforeach; ?>
-              </ul>
             <?php endif; ?>
           </div>
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+
+          <button type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"></button>
         </div>
       </div>
-    <?php endif; ?>
-
-  </div>
+    </div>
+  <?php endif; ?>
 
   <script>
     // modal tambah standar

@@ -53,7 +53,7 @@ class Checklist extends BaseController
             'status' => 0,
         ]);
 
-        return redirect()->back()->with('success', 'Standar berhasil ditambahkan.');
+        return redirect()->back()->with('pesan', 'Standar berhasil ditambahkan.');
     }
 
     public function deletestandar($id)
@@ -132,7 +132,7 @@ class Checklist extends BaseController
                 'status' => 0,
             ]);
         }
-        return redirect()->to('pages/checklistaudit')->with('success', 'Item berhasil ditambahkan');
+        return redirect()->to('pages/checklistaudit')->with('pesan', 'Item berhasil ditambahkan');
     }
 
 
@@ -183,6 +183,6 @@ class Checklist extends BaseController
             'status' => 0
         ]);
 
-        return redirect()->back()->with('success', 'Item berhasil diperbarui');
+        return redirect()->back()->with('pesan', 'Item berhasil diperbarui');
     }
 }
