@@ -3,23 +3,6 @@
 <?= $this->section('content') ?>
 
 <div class="main-content">
-    <!-- Flash message -->
-    <?php if (session()->getFlashdata('success')): ?>
-        <div class="alert alert-success">
-            <?= session()->getFlashdata('success') ?>
-        </div>
-    <?php endif; ?>
-
-    <?php if (session('errors')): ?>
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                <?php foreach (session('errors') as $error): ?>
-                    <li><?= esc($error) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
-
     <div class="d-flex flex-column mb-3">
         <h3 class="mb-0">Temuan Audit</h3>
         <button type="button" class="btn btn-outline-primary align-self-start mt-2" data-bs-toggle="modal" data-bs-target="#modaltambah">
@@ -156,39 +139,66 @@
         </div>
     </div>
 </div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <?php 
+    // Ambil semua jenis pesan
+    $pesan = session()->getFlashdata('success');
+    $errors = session()->getFlashdata('errors');
+    $bgClass = ($errors) ? 'bg-danger' : 'bg-success';
+    
+    if ($pesan || $errors): 
+    ?>
+        <div id="liveToast" class="toast align-items-center text-white <?= $bgClass ?> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="bi <?= ($errors) ? 'bi-exclamation-triangle' : 'bi-check-circle' ?> me-2"></i>
+                    
+                    <?php if ($pesan): ?>
+                        <?= $pesan ?>
+                    <?php endif; ?>
+
+                    <?php if ($errors): ?>
+                        <ul class="mb-0 mt-1 small">
+                            <?php foreach ($errors as $error): ?>
+                                <li><?= esc($error) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    <?php endif; ?>
+</div>
+
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+
+        // ===== MODAL EDIT =====
         const modalEdit = document.getElementById('modaledit');
-        modalEdit.addEventListener('show.bs.modal', function(event) {
-            const button = event.relatedTarget;
+        if (modalEdit) {
+            modalEdit.addEventListener('show.bs.modal', function(event) {
+                const button = event.relatedTarget;
 
-            // Ambil data dari tombol
-            const id = button.getAttribute('data-id');
-            const temuan = button.getAttribute('data-temuan');
-            const deskripsi = button.getAttribute('data-deskripsi');
-            const tanggalTemuan = button.getAttribute('data-tanggal_temuan');
-            const tglSelesai = button.getAttribute('data-tgl_selesai');
-
-            // Set nilai di form modal
-            modalEdit.querySelector('#edit-id').value = id;
-            modalEdit.querySelector('#edit-temuan').value = temuan;
-            modalEdit.querySelector('#edit-deskripsi').value = deskripsi;
-            modalEdit.querySelector('#edit-tanggal-temuan').value = tanggalTemuan;
-            modalEdit.querySelector('#edit-tgl-selesai').value = tglSelesai;
-        });
+                modalEdit.querySelector('#edit-id').value =
+                    button.getAttribute('data-id');
+                modalEdit.querySelector('#edit-temuan').value =
+                    button.getAttribute('data-temuan');
+                modalEdit.querySelector('#edit-deskripsi').value =
+                    button.getAttribute('data-deskripsi');
+                modalEdit.querySelector('#edit-tanggal-temuan').value =
+                    button.getAttribute('data-tanggal_temuan');
+                modalEdit.querySelector('#edit-tgl-selesai').value =
+                    button.getAttribute('data-tgl_selesai');
+            });
+        }
     });
 
-    setTimeout(function() {
-        let alertBox = document.querySelector('.alert');
-        if (alertBox) {
-            alertBox.style.transition = "opacity 0.5s ease";
-            alertBox.style.opacity = "0";
-
-            setTimeout(function() {
-                alertBox.remove();
-            }, 500);
-        }
-    }, 2000);
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.toast').forEach(function(toastEl) {
+            new bootstrap.Toast(toastEl).show();
+        });
+    });
 </script>
 <?= $this->endSection() ?>

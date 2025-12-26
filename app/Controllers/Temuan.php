@@ -30,6 +30,7 @@ public function createtemuan(){
     if (!$this->validate($rules)) {
         return redirect()->back()->withInput()->with('errors', $validation->getErrors());
     }
+    
 
     $data = [
         'temuan' => $this->request->getVar('temuan'),

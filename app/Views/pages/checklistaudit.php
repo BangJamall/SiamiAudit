@@ -294,44 +294,45 @@
   </div>
 
   <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-  
-  <?php if (session()->getFlashdata('success')): ?>
-    <div class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
-      <div class="d-flex">
-        <div class="toast-body">
-          <i class="bi bi-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
-        </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-      </div>
-    </div>
-  <?php endif; ?>
 
-  <?php if (session()->getFlashdata('pesan') || session()->getFlashdata('errors')): ?>
-<div class="toast align-items-center text-white bg-danger border-0" 
-     role="alert" 
-     aria-live="assertive" 
-     aria-atomic="true" 
-     data-bs-delay="3000"> <div class="d-flex">
-        <div class="toast-body">
-          <i class="bi bi-exclamation-triangle me-2"></i>
-          <?php if (session()->getFlashdata('pesan')): ?>
-            <?= session()->getFlashdata('pesan') ?>
-          <?php endif; ?>
-          
-          <?php if (session()->getFlashdata('errors')): ?>
-            <ul class="mb-0 mt-1 small">
-              <?php foreach (session()->getFlashdata('errors') as $error): ?>
-                <li><?= esc($error) ?></li>
-              <?php endforeach; ?>
-            </ul>
-          <?php endif; ?>
+    <?php if (session()->getFlashdata('success')): ?>
+      <div class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+        <div class="d-flex">
+          <div class="toast-body">
+            <i class="bi bi-check-circle me-2"></i> <?= session()->getFlashdata('success') ?>
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
         </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
       </div>
-    </div>
-  <?php endif; ?>
+    <?php endif; ?>
 
-</div>
+    <?php if (session()->getFlashdata('pesan') || session()->getFlashdata('errors')): ?>
+      <div class="toast align-items-center text-white bg-danger border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+        data-bs-delay="3000">
+        <div class="d-flex">
+          <div class="toast-body">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <?php if (session()->getFlashdata('pesan')): ?>
+              <?= session()->getFlashdata('pesan') ?>
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('errors')): ?>
+              <ul class="mb-0 mt-1 small">
+                <?php foreach (session()->getFlashdata('errors') as $error): ?>
+                  <li><?= esc($error) ?></li>
+                <?php endforeach; ?>
+              </ul>
+            <?php endif; ?>
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    <?php endif; ?>
+
+  </div>
 
   <script>
     // modal tambah standar
@@ -437,15 +438,15 @@
     });
 
     //Getflash
-document.addEventListener('DOMContentLoaded', function() {
-    // Inisialisasi semua toast yang ada di halaman
-    var toastElList = [].slice.call(document.querySelectorAll('.toast'))
-    var toastList = toastElList.map(function(toastEl) {
+    document.addEventListener('DOMContentLoaded', function() {
+      // Inisialisasi semua toast yang ada di halaman
+      var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+      var toastList = toastElList.map(function(toastEl) {
         var toast = new bootstrap.Toast(toastEl);
         toast.show();
         return toast;
+      });
     });
-});
   </script>
 
   <?= $this->endSection() ?>
