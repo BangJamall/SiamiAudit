@@ -1,0 +1,19 @@
+body {
+    display: flex;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .main-content {
+    padding: 30px;
+    background-color: #f0f2f5;
+    min-height: calc(100vh - 80px);
+  }
+
+  .alert {
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    font-size: 16px;
+    z-index: 1050;
+}

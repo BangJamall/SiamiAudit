@@ -1,0 +1,634 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .box-wrapper {
+    position: relative;
+    width: 1000px;
+    height: 550px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(120deg, #ffffff 50%, #0c2c4b 50%);
+  }
+
+  .body-b {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(120deg, #ffffff 50%, #0c2c4b 50%);
+  }
+
+  .box-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .left {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .left img {
+    max-width: 60%;
+    height: auto;
+  }
+
+  .right {
+    width: 50%;
+    padding: 40px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .right h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .right p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+  }
+
+  .login-btn {
+    background-color: white;
+    color: #0c2c4b;
+    padding: 10px 25px;
+    border-radius: 20px;
+    margin-top: -40px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .icons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+  }
+  
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+  
+  .social-icon:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Mengubah ukuran ikon Instagram */
+  .instagram {
+    position: absolute;
+    top: -17px;
+    right: 91px;
+    width: 75px;
+    height: 75px;
+  }
+  
+  /* Mengubah ukuran ikon WhatsApp */
+  .whatsapp {
+    position: absolute;
+    top: -13px;
+    right: 40px;
+    width: 70px;
+    height: 70px;
+  }
+  
+  /* Mengubah ukuran ikon Facebook */
+  .facebook {
+    width: 45px;
+    height: 45px;
+  }
+  
+  /* Background garis-garis putih */
+  .bg-lines {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/waves.png');
+    opacity: 0.1;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  body {
+    background-color: #dbe9ee;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    height: 60px;
+    background-color: white;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ccc;
+    z-index: 1;
+}
+
+.profile {
+    background: #e3f2fd;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.profile img {
+    width: 25px;
+    margin-right: 10px;
+}
+
+.content {
+    margin-left: 270px;
+    margin-top: 70px;
+    padding: 20px;
+}
+
+.standard-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.standard-box .card {
+    flex: 1 1 calc(33.33% - 10px);
+    padding: 20px;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.standard-box .blue { background-color: #184aa3; }
+.standard-box .green { background-color: #00897b; }
+.standard-box .dark-green { background-color: #4e7339; }
+.standard-box .yellow { background-color: #bc9a30; }
+.standard-box .red { background-color: #d32f2f; }
+.standard-box .extra-blue { background-color: #2f80ed; }
+
+.schedule-box {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 250px;
+}
+
+body {
+    background-color: #dbe9ee;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 2px solid #ccc;
+    z-index: 1;
+}
+
+.profile {
+    background: #e3f2fd;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.profile img {
+    width: 25px;
+    margin-right: 10px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+
+body {
+    background-color: #dbe9ee;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 2px solid #ccc;
+    z-index: 1;
+}
+
+.profile {
+    background: #e3f2fd;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.profile img {
+    width: 25px;
+    margin-right: 10px;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+
+.content {
+    margin-left: 270px;
+    margin-top: 70px;
+    padding: 20px;
+}
+
+.calendar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-table {
+    width: 100%;
+    text-align: center;
+}
+
+.calendar-table td, .calendar-table th {
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 14.28%;
+}
+
+body {
+    background-color: #dbe9ee;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    position: fixed;
+    padding: 20px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    height: 60px;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ccc;
+    z-index: 1;
+}
+
+.profile {
+    background: #e3f2fd;
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.profile img {
+    width: 25px;
+    margin-right: 10px;
+}
+
+.content {
+    margin-left: 270px;
+    margin-top: 70px;
+    padding: 20px;
+}
+
+.notification-card {
+    border-radius: 10px;
+    padding: 15px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+.notification-icon {
+    font-size: 20px;
+    margin-right: 15px;
+    color: #1e3a5f;
+}
+
+body {
+    background-color: #dbe9ee;
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    position: fixed;
+    padding: 20px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+.content {
+    margin-left: 270px;
+    padding: 20px;
+}
+.table-custom {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background-color: #dbe9ee;
+}
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    position: fixed;
+    padding: 20px;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+.content {
+    margin-left: 270px;
+    padding: 20px;
+}
+.card-custom {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background: white;
+}
+.user-badge {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: inline-block;
+}
+.date-badge {
+    background-color: #0d6efd;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+body {
+    background-color: #154360; /* biru tua atas bawah */
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.login-container {
+    background-color: #eeeeee; /* abu terang di tengah */
+    margin: 60px auto;
+    padding: 60px 20px;
+    border-radius: 0;
+    width: 10000px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background-color: #ffffff; /* putih, seperti pada gambar */
+    padding: 35px 30px;
+    border-radius: 10px;
+    height: 450px;
+    width: 800px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo-img {
+    width: 60px;
+}
+
+.form-control {
+    border-radius: 100px;
+    border-color: #D9DCD6 ;
+    padding: 12px 15px;
+    font-size: 16px;
+    background-color: #EDEDED;
+}
+
+.form-control:hover {
+    border-radius: 100px;
+    padding: 12px 15px;
+    font-size: 16px;
+    color: #000000;
+    background-color: rgba(255, 255, 255, 0.749);
+}
+
+.btn-primary {
+    background-color: #2c6e9b;
+    border: none;
+    border-radius: 100px;
+    padding: 10px;
+    max-width: 100px;
+    margin-left: 45%;
+}
+
+.btn-primary:hover {
+    background-color: #21567c;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+}
+
+input::placeholder {
+    color: rgba(128, 128, 128, 0.505); /* ubah ke warna yang kamu mau, contoh: abu-abu */
+    font-weight: 500; /* opsional: bikin lebih tebal */
+  }
+  
+  input[type="password"]::placeholder {
+    color:#D9DCD6 ;
+    ;
+  }
+  input[type="text"]::placeholder {
+    color:#D9DCD6;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 20px;
+    z-index: 2;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.sidebar a:hover, .sidebar .active {
+    background-color: #254c72;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    height: 60px;
+    background-color: white;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ccc;
+    z-index: 1;
+}
