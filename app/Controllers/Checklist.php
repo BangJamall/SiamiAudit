@@ -90,7 +90,7 @@ class Checklist extends BaseController
 
         $rules = [
             'bukti_file' => [
-                'rules' => 'valid_url|regex_match[/^https:\/\/drive\.google\.com\/.+$/]',
+                'rules' => 'permit_empty|valid_url|regex_match[/^https:\/\/drive\.google\.com\/.+$/]',
                 'errors' => [
                     'valid_url' => 'Harus berupa URL yang valid',
                     'regex_match' => 'Harus berupa link Google Drive',
@@ -123,7 +123,7 @@ class Checklist extends BaseController
 
         if ($saveResult) {
             // Insert notifikasi
-            $pesan = "Item '" . $this->request->getPost('item') . "' berhasil ditambahkan.";
+            $pesan = "Item '" . $this->request->getPost('item') . "berhasil ditambahkan.";
 
             // Pastikan kamu punya properti notifikasiModel di controller
             $this->notifikasiModel->insert([
@@ -161,6 +161,9 @@ class Checklist extends BaseController
         $file = $this->request->getFile('bukti_file');
         $fileName = null;
 
+        if (!empty($file) && !preg_match('#^https?://#i', $file)) {
+            $file = 'https://' . $file;
+        }
         if ($file && $file->isValid() && !$file->hasMoved()) {
             $fileName = $file->getRandomName();
             $file->move('uploads', $fileName);

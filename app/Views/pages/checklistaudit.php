@@ -96,8 +96,9 @@
                         4 => 'Memenuhi Empat Prosedur'
                       ];
                       for ($s = 1; $s <= 4; $s++): ?>
-                        <input type="radio" name="skor" value="<?= $s ?>">
-                        <?= $s ?> - <?= $deskripsiSkor[$s] ?><br>
+                        <label>
+                          <input type="radio" name="skor" value="<?= $s ?>">
+                          <?= $s ?> - <?= $deskripsiSkor[$s] ?></label><br>
                       <?php endfor; ?>
                     </div>
 
@@ -142,8 +143,8 @@
 
                 <!-- Deskripsi -->
                 <div class="col">
-                  <div class="fw-semibold"><?= esc($data['item']) ?></div>
-                  <small class="text-muted border rounded bg-light">Catatan: <?= esc($data['catatan']) ?></small>
+                  <div class="fw-semibold mb-2"><?= esc($data['item']) ?></div>
+                  <small class="text-muted border rounded bg-light p-2">Catatan: <?= esc($data['catatan']) ?></small>
                 </div>
 
                 <!-- Skor dan Tombol -->
@@ -199,23 +200,23 @@
         </div>
         <div class="modal-body">
           <div class="mb-2">
-            <label><strong>Item:</strong></label>
-            <p id="detail-item" class="form-control-plaintext"></p>
+            <label class="text-primary"><strong>Item:</strong></label>
+            <p id="detail-item" class="form-control-plaintext bg-light border rounded p-2"></p>
           </div>
 
           <div class="mb-2">
-            <label><strong>Skor:</strong></label>
-            <p id="detail-skor-text" class="form-control-plaintext"></p>
+            <label class="text-primary"><strong>Skor:</strong></label>
+            <p id="detail-skor-text" class="form-control-plaintext border rounded p-2 bg-light"></p>
           </div>
 
           <div class="mb-2">
-            <label><strong>Catatan:</strong></label>
+            <label class="text-primary"><strong>Catatan:</strong></label>
             <div id="detail-catatan" class="border rounded p-2 bg-light"></div>
           </div>
 
           <div class="mb-2">
-            <label><strong>Bukti:</strong></label><br>
-            <a id="detail-bukti-link" href="#" target="_blank" style="display: none;">Lihat Bukti</a>
+            <label class="text-primary"><strong>Bukti:</strong></label><br>
+            <a id="detail-bukti-link" target="_blank" class="bg-light">Lihat Bukti</a>
             <span id="detail-bukti-none" style="display: none;">Tidak ada bukti</span>
           </div>
         </div>
@@ -256,7 +257,7 @@
                 1 => 'Memenuhi Satu Prosedur',
                 2 => 'Memenuhi Dua Prosedur',
                 3 => 'Memenuhi Tiga Prosedur',
-                4 => 'Memnuhi Empat Prosedur'
+                4 => 'Memenuhi Empat Prosedur'
               ];
               for ($s = 1; $s <= 4; $s++): ?>
                 <input type="radio" name="skor" value="<?= $s ?>" id="skor-<?= $s ?>"> <?= $s ?> - <?= $deskripsiSkor[$s] ?><br>
@@ -311,9 +312,9 @@
             <?php endif; ?>
 
             <?php if ($errors): ?>
-                <?php foreach ($errors as $error): ?>
-                  <p><?= esc($error) ?></p>
-                <?php endforeach; ?>
+              <?php foreach ($errors as $error): ?>
+                <p><?= esc($error) ?></p>
+              <?php endforeach; ?>
             <?php endif; ?>
           </div>
 
@@ -344,6 +345,14 @@
     });
 
     document.addEventListener('DOMContentLoaded', function() {
+
+      const deskripsiSkor = {
+        1: 'Memenuhi Satu Prosedur',
+        2: 'Memenuhi Dua Prosedur',
+        3: 'Memenuhi Tiga Prosedur',
+        4: 'Memenuhi Empat Prosedur'
+      };
+
       // DETAIL MODAL
       var detailModal = document.getElementById('detailModal');
       detailModal.addEventListener('show.bs.modal', function(event) {
@@ -356,7 +365,8 @@
         var bukti = button.getAttribute('data-bukti');
 
         document.getElementById('detail-item').textContent = item;
-        document.getElementById('detail-skor-text').textContent = skor;
+        var skorText = deskripsiSkor[skor] ?? '-';
+        document.getElementById('detail-skor-text').textContent = skor + '-' + skorText;
         document.getElementById('detail-catatan').textContent = catatan;
 
         var buktiLink = document.getElementById('detail-bukti-link');

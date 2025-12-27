@@ -66,23 +66,20 @@
                         <?= csrf_field(); ?>
 
                         <div class="mb-3">
-                            <label class="form-label">Temuan</label>
+                            <label class="form-label fw-bolder text-primary">Temuan</label>
                             <input type="text" name="temuan" class="form-control" placeholder="Masukkan Temuan" required autofocus>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Deskripsi</label>
+                            <label class="form-label fw-bolder text-primary">Deskripsi</label>
                             <input type="text" name="deskripsi" class="form-control" placeholder="Masukkan Deskripsi">
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Tanggal Temuan</label>
-                            <input type="date" name="tanggal_temuan" class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Tanggal Selesai</label>
-                            <input type="date" name="tgl_selesai" class="form-control" required>
+                        <div class="mb-3 d-flex flex-row gap-4">
+                            <label class="form-label fw-bolder text-primary">Tanggal Temuan
+                            <input type="date" name="tanggal_temuan" class="form-control" required></label>
+                            <label class="form-label fw-bolder text-primary">Tanggal Selesai
+                            <input type="date" name="tgl_selesai" class="form-control" required></label>
                         </div>
 
                         <div class="d-flex justify-content-end gap-2 mt-3">
